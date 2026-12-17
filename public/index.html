@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04412D"><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Funding Desk"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Funding Desk: five-year plan, trade journal and lot calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#0B6B47;--g2:#04412D;--lime:#A8F04F;--ink:#111411;--mint:#E3F3EA;--bg:#EEF3F0;--mute:#6B7A72;--line:#E1E8E3;--loss:#E5584F;--gain:#1E8A5A;--navy:#06214B}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:112px;font-variant-numeric:tabular-nums}
+main{max-width:480px;margin:auto}
+section{display:none}section.on{display:block}
+small{font-size:12px;display:block}
+.hero{background:linear-gradient(170deg,var(--g1),var(--g2));color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 64px;border-radius:0 0 32px 32px}
+.hero small{opacity:.8}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.av{width:42px;height:42px;border-radius:14px;background:rgba(168,240,79,.16);border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;font-weight:600}
+img.av{border:0;background:none;display:block;object-fit:contain}
+.amt{font-size:36px;font-weight:600;line-height:1.15;margin:2px 0 12px}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg i{flex:1;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--lime) var(--f,0%),rgba(255,255,255,.25) var(--f,0%))}
+.btns{display:flex;gap:10px;margin-top:18px}
+button{font-family:inherit;cursor:pointer}
+.btns button,.pb{flex:1;border-radius:30px;padding:13px;border:0;font-weight:600;font-size:14px}
+.lime{background:var(--lime);color:#0a2a12}.ghost{background:rgba(255,255,255,.14);color:#fff}
+.pb{width:100%;margin-top:14px}.dk{background:var(--ink);color:#fff}
+.sheet{margin:-40px 16px 0;position:relative}
+.ph{padding:calc(24px + env(safe-area-inset-top)) 20px 14px}.ph h1{font-size:24px;font-weight:600}
+.pad{padding:0 16px}
+.card{background:#fff;border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px rgba(10,60,40,.07)}
+.card small,.ph small,.m,.note{color:var(--mute)}.note{font-size:12.5px;margin-top:8px}
+h2{font-size:16px;font-weight:600;margin-bottom:10px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.tools button{background:none;border:0;font-size:12px;font-weight:500;color:var(--ink)}
+.tools span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--mint);margin:0 auto 6px;color:var(--g2)}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.tile{border-radius:22px;padding:16px;color:#fff}.t1{background:var(--g1)}.t2{background:var(--navy)}
+.tile small{opacity:.8}.tile b{display:block;font-size:22px;font-weight:600}
+.bar{height:6px;border-radius:5px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:5px}
+.tile.low .bar i{background:#FFB4AE}
+.ringc{display:flex;gap:16px;align-items:center}.ringc svg{width:96px;height:96px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;background:#F2F6F4;color:var(--ink);border:1px solid transparent;border-radius:14px;padding:11px 12px;font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g1);outline-offset:1px}
+textarea{min-height:72px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px;margin:10px 0}.chk input{width:20px;height:20px;accent-color:var(--g1)}
+.s{background:var(--mint);color:var(--g2);border:0;border-radius:20px;padding:8px 14px;font-size:12.5px;font-weight:500;display:inline-block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.k{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.k:last-child{border:0}.k b{text-align:right;font-weight:600}
+.dark{background:var(--ink);color:#fff}.dark small,.dark .m{color:rgba(255,255,255,.6)}.dark .k{border-color:rgba(255,255,255,.12)}
+.big{font-size:38px;font-weight:600;line-height:1.2}.dark .big{color:var(--lime)}
+.loss{color:var(--loss)}.gain{color:var(--gain)}
+.tr{display:flex;gap:12px;align-items:flex-start}.tx{flex:1}.tx small{margin-top:2px}
+.ic2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--gain);font-weight:600;font-size:18px;flex:none}.ic2.ls{background:#FCE4E2;color:var(--loss)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(448px,calc(100% - 32px));display:flex;justify-content:space-around;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:40px;padding:8px;box-shadow:0 10px 30px rgba(4,65,45,.35);z-index:9}
+nav button{width:50px;height:50px;border-radius:50%;border:0;background:none;color:#CFE9DB;display:grid;place-items:center}
+nav button.on{background:rgba(255,255,255,.16);color:var(--lime)}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+
+.tbl{overflow-x:auto;margin:10px -2px 0}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:440px}
+th{font-weight:500;color:var(--mute);text-align:right;padding:6px}
+td{padding:6px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr.dn td{color:var(--mute)}tr.now td{background:var(--mint);font-weight:600;color:var(--g2)}
+details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary small{color:var(--mute);font-weight:400;margin-top:2px}summary b{font-weight:600;white-space:nowrap}
+details[open] summary{margin-bottom:12px}
+label.w{margin:0}label.w input{font-size:14px;margin-top:4px;color:var(--ink)}
+.chips .s.on{background:var(--g1);color:#fff}
+.rm{margin-top:12px}
+.add{display:flex;gap:8px;margin-top:14px}.add select{flex:1}.add .s{flex:none}
+[hidden]{display:none!important}
+button:disabled{opacity:.55;cursor:progress}
+.who{margin-left:auto;flex:none;white-space:nowrap;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:12.5px;font-weight:500}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));width:min(416px,calc(100% - 32px));background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;font-size:13px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.err{background:#9E2F28}
+.load{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g1),var(--lime),var(--g1));background-size:200% 100%;animation:ld 1s linear infinite;z-index:11}
+@keyframes ld{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.load{animation:none}}
+</style></head><body>
+<main>
+<section id="d" class="on">
+ <div class="hero"><div class="top"><img class="av" src="/logo.svg" alt="Funding Desk" width="42" height="42"><div><small>Funding Desk</small><b id="hs"></b></div><button class="who" id="who" data-go="a">Sign in</button></div>
+  <small>Planned equity today</small><div class="amt" id="bal"></div>
+  <div class="seg" id="seg"></div><small id="ds"></small>
+  <div class="btns"><button class="lime" data-go="j">Log a trade</button><button class="ghost" data-go="c">Size a trade</button></div></div>
+ <div class="sheet">
+  <div class="card" id="wl" hidden><h2>Welcome to Funding Desk</h2><p class="note" style="margin:0 0 8px">Your plan sets today's risk, lots and target. Log each trade to compare with it. Everything works without an account.</p><p class="note" style="margin:0 0 12px"><b>Install it:</b> on iPhone, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Install app.</p><button class="pb dk" id="wlx" style="margin:0">Got it</button></div>
+  <div class="card"><h2>Tools</h2><div class="tools" id="tl"></div></div>
+  <div class="tiles"><div class="tile t1"><small>Risk today</small><b id="dd"></b><small id="dd2"></small></div><div class="tile t2"><small>Target today</small><b id="dm"></b><small id="dm2"></small></div></div>
+  <div class="card ringc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#E3F3EA" stroke-width="9"/><circle id="rg" cx="50" cy="50" r="42" fill="none" stroke="#0B6B47" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="rp" x="50" y="56" text-anchor="middle" font-size="18" font-weight="600" fill="#111411"></text></svg><div><h2>Year progress</h2><p class="m" id="dn"></p></div></div>
+  <div class="card"><h2>Your trades against the plan</h2><div id="vs"></div><p class="note">Each trade you log counts as the next trading day of the plan.</p></div>
+  <div class="card"><h2>Profit this year</h2><svg id="eq" viewBox="0 0 300 100" width="100%" role="img" aria-label="Plan profit and your profit this year"></svg><p class="note">Dashed line: the plan. Solid line: your trades.</p></div>
+  <div class="card"><h2>Five-year estimates</h2><div id="es"></div><p class="note">Net amount is gross equity plus the start-up adjustment, as in your workbook. The plan assumes every trading day reaches its profit target, so treat these figures as a ceiling, not a forecast.</p></div>
+  <div class="card"><h2>Your edge in numbers</h2><div id="st"></div></div>
+ </div>
+</section>
+<section id="c">
+ <div class="ph"><h1>Lot size</h1><small>Size from your risk, not your gut.</small></div><div class="pad">
+ <div class="card"><div class="grid">
+  <div><label for="kb">Equity ($)</label><input id="kb" type="number" inputmode="decimal"></div>
+  <div><label for="kr">Risk per trade (%)</label><input id="kr" type="number" step="0.01" inputmode="decimal"></div>
+  <div><label for="ki">Instrument</label><select id="ki"></select></div>
+  <div><label for="kp">Pip value per lot ($)</label><input id="kp" type="number" step="0.01" inputmode="decimal"></div>
+  <div><label for="ks">Stop loss (pips)</label><input id="ks" type="number" inputmode="decimal"></div>
+  <div><label for="kx">Reward for each 1 risked</label><input id="kx" type="number" step="0.1" inputmode="decimal"></div>
+  <div><label for="kn">Accounts copying this trade</label><input id="kn" type="number" min="1" value="1" inputmode="numeric"></div></div>
+  <p class="note">Pip value shifts with price and broker. Confirm it in your platform before you trade.</p>
+  <div class="chips"><button class="s" data-pre="plan">Use today's plan</button></div></div>
+ <div class="card dark" id="ko"></div>
+ <div class="card"><h2>Before you click buy or sell</h2><div id="ck"></div><p class="note" id="cv">Tick every box before you enter.</p></div></div>
+</section>
+<section id="j">
+ <div class="ph"><h1>Journal</h1><small>Every trade, with the feeling behind it.</small></div><div class="pad">
+ <div class="card"><div class="grid">
+  <div><label for="jd">Date</label><input id="jd" type="date"></div>
+  <div><label for="ji">Instrument</label><select id="ji"></select></div>
+  <div><label for="jt">Direction</label><select id="jt"><option>Buy</option><option>Sell</option></select></div>
+  <div><label for="je">State of mind</label><select id="je"><option>Calm</option><option>Confident</option><option>Fear of missing out</option><option>Revenge</option><option>Fearful</option><option>Bored</option></select></div>
+  <div><label for="jr">Amount risked ($)</label><input id="jr" type="number" inputmode="decimal"></div>
+  <div><label for="jp">Result ($, negative for a loss)</label><input id="jp" type="number" inputmode="decimal"></div></div>
+  <label for="jn" style="margin-top:12px">What happened, and what you would change</label><textarea id="jn" maxlength="2000"></textarea>
+  <label class="chk"><input type="checkbox" id="jf" checked> I followed my plan</label>
+  <button class="pb dk" id="ja">Save trade</button><button class="pb s" id="jx" hidden>Cancel edit</button></div>
+ <div id="jl"></div></div>
+</section>
+<section id="p">
+ <div class="ph"><h1>Plan</h1><small>Your year-by-year compounding plan.</small></div><div class="pad">
+ <div class="card"><h2>Plan settings</h2><div class="grid">
+  <div><label for="pe">Your share of the net amount (%)</label><input id="pe" data-p="share" type="number" step="0.1" inputmode="decimal"></div>
+  <div><label for="pp">Stop loss for lot size (pips)</label><input id="pp" data-p="pips" type="number" step="0.1" inputmode="decimal"></div>
+  <div><label for="pv">Pip value per lot ($)</label><input id="pv" data-p="pipValue" type="number" step="0.01" inputmode="decimal"></div></div>
+  <p class="note">Lots = risk in dollars &divide; (stop loss pips &times; pip value). At 25 pips and $10 this is your sheet's risk &times; 0.1 &divide; 25.</p></div>
+ <div class="card"><h2>Years</h2><div class="chips" id="py" style="margin:0 0 6px"></div><div id="yb"></div></div></div>
+</section>
+<section id="a">
+ <div class="ph"><h1>Account</h1><small>Sign in to keep your plan and trades safe.</small></div><div class="pad">
+ <div class="card" id="acct"><h2>Account</h2>
+  <p class="note" id="am" style="margin:0 0 12px">Checking your account&hellip;</p>
+  <form id="af" hidden novalidate><label for="ae">Email</label><input id="ae" type="email" autocomplete="email" maxlength="254" required>
+   <label for="aw" style="margin-top:12px">Password (at least 8 characters)</label><input id="aw" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
+   <button class="pb dk" type="submit" id="ain">Sign in</button>
+   <div class="chips"><button class="s" type="button" id="aup">Create account</button><button class="s" type="button" id="afp">Forgot password</button></div></form>
+  <form id="pf" hidden novalidate><label for="pw">New password (at least 8 characters)</label><input id="pw" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button class="pb dk" type="submit">Save new password</button><button class="pb s" type="button" id="pwx">Cancel</button></form>
+  <div class="chips" id="au" hidden style="margin:0"><button class="s" type="button" id="amv" hidden>Copy this device's data to my account</button><button class="s" type="button" id="apw">Change password</button><button class="s" type="button" id="aout">Sign out</button></div>
+  <div class="chips" id="ar" hidden style="margin:0"><button class="s" type="button" id="art">Try again</button></div></div>
+ <div class="card"><h2>Backup</h2><p class="note" style="margin:0" id="bk">Your data lives in this browser only. Export a backup after each payout.</p>
+  <div class="chips"><button class="s" id="ex">Export backup</button><label class="s" style="margin:0;color:var(--g2)">Import backup<input type="file" id="im" accept="application/json" hidden></label><button class="s" id="rs">Reset all data</button></div></div></div>
+</section>
+</main>
+<nav id="nv"></nav>
+<div class="load" id="ld" hidden></div>
+<div class="toast" id="to" role="status" aria-live="polite" hidden></div>
+<script src="/plan.js" defer></script><script src="/app.js" defer></script></body></html>

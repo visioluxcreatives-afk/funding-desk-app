@@ -1,0 +1,117 @@
+PASS plan engine matches every row of the workbook
+PASS schema runs twice without errors
+PASS signed-out data request is refused
+PASS sign up
+PASS cookies are HttpOnly and SameSite
+PASS tokens are not in the response body
+PASS create trade
+PASS duplicate trade is a 409
+PASS read back exactly
+PASS other user sees nothing
+PASS other user cannot update
+PASS other user cannot delete
+PASS owner can update
+PASS rejects text result
+PASS rejects bad date
+PASS rejects long note
+PASS rejects bad direction
+PASS rejects script as id
+PASS rejects missing custom header (CSRF)
+PASS rejects foreign origin (CSRF)
+PASS rejects non-JSON content type
+PASS rejects broken JSON
+PASS wrong password
+PASS sign up does not reveal existing accounts
+PASS session refreshes from the refresh cookie
+PASS database: anonymous role has no table access
+PASS database: anonymous role cannot call replace_all
+PASS database: RLS hides rows
+PASS database: cannot insert as someone else
+PASS plan saves
+PASS plan reads back exactly
+PASS rejects plan with text profit
+PASS rejects plan with risk over 100
+PASS rejects plan with zero days
+PASS rejects plan with fractional days
+PASS rejects plan with month name
+PASS rejects plan with duplicate month
+PASS rejects plan with year name
+PASS rejects plan with missing plan
+PASS rejects plan with plan as list
+PASS rejected plans changed nothing
+PASS other user has no plan
+PASS database: plan must be an object
+PASS restore backup
+PASS restore replaced everything
+PASS bad backup changes nothing
+PASS large journal saves
+PASS large journal loads in pages
+PASS over 10,000 trades refused
+PASS reset
+PASS home shows the first plan day
+PASS today's risk, lots and target
+PASS navigation to c
+PASS navigation to j
+PASS navigation to p
+PASS navigation to a
+PASS navigation to d
+PASS tool shortcut c
+PASS tool shortcut j
+PASS tool shortcut p
+PASS five-year estimates match the workbook
+PASS lot size
+PASS warns above the plan risk
+PASS use today's plan
+PASS pre-trade checklist
+PASS log from calculator
+PASS next plan day after a trade
+PASS your result against the plan
+PASS notes are escaped
+PASS journal shows the plan day
+PASS guest data survives reload
+PASS years listed
+PASS 2027 summary matches the workbook
+PASS 2028 summary
+PASS day table has a row per trading day
+PASS days done and current are marked
+PASS editing days rebuilds the schedule and keeps the month open
+PASS add a month (kept in calendar order)
+PASS remove a month
+PASS share changes the estimates
+PASS sign up in browser
+PASS device plan and trades moved to account
+PASS plan edits came along
+PASS session not readable by scripts
+PASS create syncs
+PASS update
+PASS cancel edit
+PASS second device sees plan and trades
+PASS delete
+PASS export backup
+PASS hostile backup is neutralised
+PASS a backup from the old app keeps its trades and gets the default plan
+PASS bad backup file message
+PASS reset in browser
+PASS failed save keeps the form
+PASS sign out clears account data from view
+PASS password reset link opens the new password form
+PASS outage never saves account trades to the device
+PASS retry recovers
+PASS phone d: no horizontal scroll
+PASS phone c: no horizontal scroll
+PASS phone j: no horizontal scroll
+PASS phone p: no horizontal scroll
+PASS phone a: no horizontal scroll
+PASS tablet d: no horizontal scroll
+PASS tablet c: no horizontal scroll
+PASS tablet j: no horizontal scroll
+PASS tablet p: no horizontal scroll
+PASS tablet a: no horizontal scroll
+PASS desktop d: no horizontal scroll
+PASS desktop c: no horizontal scroll
+PASS desktop j: no horizontal scroll
+PASS desktop p: no horizontal scroll
+PASS desktop a: no horizontal scroll
+PASS logo shows on Home and favicon is linked
+PASS no script or CSP errors
+116 passed, 0 failed
